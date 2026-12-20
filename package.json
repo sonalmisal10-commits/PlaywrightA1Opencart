@@ -1,0 +1,42 @@
+{
+  "name": "opencart1",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test:e2e": "node scripts/run-e2e.js",
+    "test:e2e:both": "node scripts/run-e2e.js both",
+    "test:e2e:local": "node scripts/run-e2e.js local",
+    "test:e2e:server": "node scripts/run-e2e.js server",
+    "test:api": "playwright test tests/api --project=chromium"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12"
+  },
+  "dependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@faker-js/faker": "^10.6.0",
+    "ajv": "^8.20.0",
+    "allure-playwright": "^3.16.0",
+    "csv-parse": "^7.0.3",
+    "dotenv": "^18.0.10",
+    "luxon": "^3.7.2",
+    "mysql2": "^3.26.6",
+    "xlsx": "^0.18.5"
+  },
+  "scripts": {
+    "test:api": "playwright test --grep @api",
+    "test:web": "playwright test --grep @web",
+    "test:master": "playwright test --grep @master",
+    "test:sanity": "playwright test --grep @sanity",
+    "test:regression": "playwright test --grep @regression",
+    "test:e2e": "playwright test --grep @e2e",
+    "test:datadriven": "playwright test --grep @datadriven",
+    "test:master:headed": "playwright test --grep @sanity --headed",
+    "test:sanity:debug": "playwright test --grep @sanity --debug"
+}
+}

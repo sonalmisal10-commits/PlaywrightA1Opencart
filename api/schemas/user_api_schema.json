@@ -1,0 +1,159 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://fakestoreapi.com/schemas/user_api_schema.json",
+  "title": "User API Schema",
+  "description": "JSON Schema definitions for Fake Store API User endpoints",
+  "type": "object",
+  "definitions": {
+    "Geolocation": {
+      "type": "object",
+      "required": [
+        "lat",
+        "long"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "lat": {
+          "type": "string"
+        },
+        "long": {
+          "type": "string"
+        }
+      }
+    },
+    "Address": {
+      "type": "object",
+      "required": [
+        "city",
+        "street",
+        "number",
+        "zipcode",
+        "geolocation"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "city": {
+          "type": "string"
+        },
+        "street": {
+          "type": "string"
+        },
+        "number": {
+          "type": "integer"
+        },
+        "zipcode": {
+          "type": "string"
+        },
+        "geolocation": {
+          "$ref": "#/definitions/Geolocation"
+        }
+      }
+    },
+    "Name": {
+      "type": "object",
+      "required": [
+        "firstname",
+        "lastname"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "firstname": {
+          "type": "string"
+        },
+        "lastname": {
+          "type": "string"
+        }
+      }
+    },
+    "User": {
+      "type": "object",
+      "required": [
+        "id",
+        "email",
+        "username",
+        "password",
+        "name",
+        "address",
+        "phone"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "email": {
+          "type": "string",
+          "format": "email"
+        },
+        "username": {
+          "type": "string",
+          "minLength": 1
+        },
+        "password": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "$ref": "#/definitions/Name"
+        },
+        "address": {
+          "$ref": "#/definitions/Address"
+        },
+        "phone": {
+          "type": "string"
+        },
+        "__v": {
+          "type": "integer"
+        }
+      }
+    },
+    "UserList": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/User"
+      }
+    },
+    "CreateOrUpdateUserRequest": {
+      "type": "object",
+      "required": [
+        "email",
+        "username",
+        "password",
+        "name",
+        "address",
+        "phone"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email"
+        },
+        "username": {
+          "type": "string"
+        },
+        "password": {
+          "type": "string"
+        },
+        "name": {
+          "$ref": "#/definitions/Name"
+        },
+        "address": {
+          "$ref": "#/definitions/Address"
+        },
+        "phone": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "#/definitions/User"
+    },
+    {
+      "$ref": "#/definitions/UserList"
+    }
+  ]
+}

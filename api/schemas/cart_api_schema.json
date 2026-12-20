@@ -1,0 +1,99 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://fakestoreapi.com/schemas/cart_api_schema.json",
+  "title": "Cart API Schema",
+  "description": "JSON Schema definitions for Fake Store API Cart endpoints",
+  "type": "object",
+  "definitions": {
+    "CartProductItem": {
+      "type": "object",
+      "required": [
+        "productId",
+        "quantity"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "productId": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "quantity": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "Cart": {
+      "type": "object",
+      "required": [
+        "id",
+        "userId",
+        "date",
+        "products"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "userId": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "date": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "products": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/CartProductItem"
+          }
+        },
+        "__v": {
+          "type": "integer"
+        }
+      }
+    },
+    "CartList": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/Cart"
+      }
+    },
+    "CreateOrUpdateCartRequest": {
+      "type": "object",
+      "required": [
+        "userId",
+        "date",
+        "products"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "userId": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "products": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/CartProductItem"
+          }
+        }
+      }
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "#/definitions/Cart"
+    },
+    {
+      "$ref": "#/definitions/CartList"
+    }
+  ]
+}
