@@ -18,7 +18,7 @@ on:
           - test:api
           - test:web
           - test:datadriven
-        default: "test:e2e"
+        default: "sanity"
       browser:
         description: "Select browser"
         type: choice
